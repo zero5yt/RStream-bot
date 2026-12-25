@@ -84,8 +84,10 @@ async def serve(request):
         "Content-Disposition": f"{disposition}; filename*=UTF-8''{quote(file_name(msg), safe='')}",
         "Accept-Ranges": "bytes",
         "X-Content-Type-Options": "nosniff",
-        "Content-Security-Policy": "sandbox",
     }
+    # Hinaharang ng "sandbox" ang video player ng Chrome, kaya sa ibang file lang.
+    if not headers["Content-Type"].startswith(("video/", "audio/")):
+        headers["Content-Security-Policy"] = "sandbox"
     if partial:
         headers["Content-Range"] = f"bytes {start}-{end}/{size}"
 
