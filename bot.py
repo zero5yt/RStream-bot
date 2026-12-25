@@ -134,9 +134,20 @@ async def on_upload(event):
     )
 
 
+async def on_start(event):
+    await event.reply(
+        "Gumagana ang bot. Mag-upload ng video o file sa storage channel "
+        "at magre-reply ako doon ng stream at download link."
+    )
+
+
 async def main():
     client = TelegramClient(StringSession(), API_ID, API_HASH)
     client.add_event_handler(on_upload, events.NewMessage(chats=CHANNEL_ID))
+    client.add_event_handler(
+        on_start,
+        events.NewMessage(incoming=True, pattern=r"^/start", func=lambda e: e.is_private),
+    )
     await client.start(bot_token=BOT_TOKEN)
 
     runner = web.AppRunner(make_app(client))
